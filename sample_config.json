@@ -1,0 +1,78 @@
+{
+  "project_name": "my-cloud-project",
+  "environment": "production",
+
+  "storage_buckets": [
+    {
+      "name": "company-public-assets",
+      "public_access": true,
+      "encryption_enabled": true,
+      "versioning_enabled": true
+    },
+    {
+      "name": "company-employee-data",
+      "public_access": false,
+      "encryption_enabled": false,
+      "versioning_enabled": false
+    },
+    {
+      "name": "company-backups",
+      "public_access": true,
+      "encryption_enabled": false,
+      "versioning_enabled": false
+    }
+  ],
+
+  "iam_users": [
+    {
+      "username": "admin-user",
+      "permissions": ["admin:*"],
+      "mfa_enabled": false,
+      "key_age_days": 180
+    },
+    {
+      "username": "developer-alice",
+      "permissions": ["storage:read", "storage:write"],
+      "mfa_enabled": true,
+      "key_age_days": 45
+    },
+    {
+      "username": "ci-cd-bot",
+      "permissions": ["*"],
+      "mfa_enabled": false,
+      "key_age_days": 365
+    }
+  ],
+
+  "firewall_rules": [
+    {
+      "name": "allow-ssh-from-anywhere",
+      "source_ip": "0.0.0.0/0",
+      "port": 22,
+      "action": "allow"
+    },
+    {
+      "name": "allow-rdp-from-anywhere",
+      "source_ip": "0.0.0.0/0",
+      "port": 3389,
+      "action": "allow"
+    },
+    {
+      "name": "allow-http-from-anywhere",
+      "source_ip": "0.0.0.0/0",
+      "port": 80,
+      "action": "allow"
+    },
+    {
+      "name": "allow-mysql-from-anywhere",
+      "source_ip": "0.0.0.0/0",
+      "port": 3306,
+      "action": "allow"
+    }
+  ],
+
+  "logging": {
+    "audit_logs_enabled": false,
+    "log_retention_days": 30
+  }
+}

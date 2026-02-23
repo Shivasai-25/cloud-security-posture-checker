@@ -1,0 +1,54 @@
+{
+  "project_name": "my-secure-cloud-project",
+  "environment": "production",
+
+  "storage_buckets": [
+    {
+      "name": "company-assets",
+      "public_access": false,
+      "encryption_enabled": true,
+      "versioning_enabled": true
+    },
+    {
+      "name": "company-backups",
+      "public_access": false,
+      "encryption_enabled": true,
+      "versioning_enabled": true
+    }
+  ],
+
+  "iam_users": [
+    {
+      "username": "admin-user",
+      "permissions": ["iam:manage", "billing:view"],
+      "mfa_enabled": true,
+      "key_age_days": 30
+    },
+    {
+      "username": "developer-alice",
+      "permissions": ["storage:read", "storage:write"],
+      "mfa_enabled": true,
+      "key_age_days": 45
+    }
+  ],
+
+  "firewall_rules": [
+    {
+      "name": "allow-ssh-from-vpn-only",
+      "source_ip": "10.0.1.0/24",
+      "port": 22,
+      "action": "allow"
+    },
+    {
+      "name": "allow-https-from-anywhere",
+      "source_ip": "0.0.0.0/0",
+      "port": 443,
+      "action": "allow"
+    }
+  ],
+
+  "logging": {
+    "audit_logs_enabled": true,
+    "log_retention_days": 365
+  }
+}
