@@ -95,4 +95,4 @@ The misconfigurations checked here mirror the root causes of major cloud breache
 
 ## 👤 Author
 
-[Your Name] | [Your LinkedIn] | [Your Email]
+[Shiva Sai Pashikanti] | [https://www.linkedin.com/in/shiva-sai-pashikanti-480956126/] | [shivasai.pashikanti@gmail.com]
